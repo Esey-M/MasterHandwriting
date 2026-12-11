@@ -151,6 +151,8 @@ def layout(path, title, description, body, schema=(), og_type="website", full_ti
     head_extra = ""
     if SITE.get("google_site_verification"):
         head_extra += f'<meta name="google-site-verification" content="{e(SITE["google_site_verification"])}">\n'
+    if SITE.get("pinterest_verify"):
+        head_extra += f'<meta name="p:domain_verify" content="{e(SITE["pinterest_verify"])}">\n'
     if SITE.get("goatcounter_code"):
         head_extra += (f'<script data-goatcounter="https://{e(SITE["goatcounter_code"])}.goatcounter.com/count" '
                        'async src="//gc.zgo.at/count.js"></script>\n')
@@ -294,7 +296,10 @@ def build_guide(g, guides):
 
 def build_home(guides):
     paths = "".join(f'<a class="path" href="{h}"><strong>{e(a)}</strong><span>{e(b)}</span></a>' for a, b, h in PATHS)
-    feat = [p for p in PRODUCTS if p["kind"] == "book" and p["group"] == "handwriting"][:4]
+    books = [p for p in PRODUCTS if p["kind"] == "book" and p["group"] == "handwriting"]
+    etsy = [p for p in PRODUCTS if p["kind"] == "printable" and p["group"] == "handwriting" and p["id"] != "etsy-handwriting-bundle"]
+    bundle = PBYID.get("etsy-handwriting-bundle")
+    shop = SITE.get("etsy_shop_url") or "/workbooks/"
     body = f"""<section class="hero"><div class="wrap hero-in">
 <div><p class="eyebrow">Handwriting help for every age</p>
 <h1>Better handwriting,<br><span class="ink">one line at a time.</span></h1>
@@ -304,13 +309,19 @@ and workbooks for preschoolers through adults.</p>
 <div class="hero-sheet" aria-hidden="true"><span class="hl">Practice makes</span><span class="hl tr">Practice makes</span><span class="hl tr">progress.</span></div>
 </div></section>
 <section class="wrap block"><h2>Where do you want to start?</h2><div class="paths">{paths}</div></section>
+<section class="wrap block" id="shop"><div class="row-h"><h2>Printable workbooks on Etsy</h2><a href="{shop}" target="_blank" rel="noopener">Visit the Etsy shop &rarr;</a></div>
+<p>Instant download, US Letter + A4. Print as often as you like, or use them in GoodNotes.</p>
+{product_card(bundle) if bundle else ''}
+<div class="pgrid">{''.join(product_card(p, True) for p in etsy)}</div></section>
+<section class="band"><div class="wrap block"><div class="row-h"><h2>Paperback workbooks on Amazon</h2><a href="/workbooks/">Compare all workbooks &rarr;</a></div>
+<p>Bound, ready-to-use workbooks for preschoolers through adults.</p>
+<div class="pgrid">{''.join(product_card(p, True) for p in books)}</div></div></section>
 <section class="wrap block"><div class="row-h"><h2>Popular guides</h2><a href="/guides/">All guides &rarr;</a></div>
 <div class="ggrid">{''.join(guide_card(g) for g in guides[:6])}</div></section>
-<section class="band"><div class="wrap block"><div class="row-h"><h2>Free printable practice sheets</h2><a href="/free-printables/">See all &rarr;</a></div>
+<section class="wrap block"><div class="row-h"><h2>Free printable practice sheets</h2><a href="/free-printables/">See all &rarr;</a></div>
 <p>Print as many as you like. No email required.</p>
-<div class="dls">{''.join(printable_card(f) for f in PRINTABLES[:3])}</div></div></section>
-<section class="wrap block"><div class="row-h"><h2>Workbooks</h2><a href="/workbooks/">All workbooks &rarr;</a></div>
-<div class="pgrid">{''.join(product_card(p, True) for p in feat)}</div></section>"""
+<div class="dls">{''.join(printable_card(f) for f in PRINTABLES[:3])}</div></section>
+"""
     schema = [{**ORG}, {"@type": "WebSite", "name": SITE["name"], "url": url("/"), "publisher": {"@id": url("/#org")}}]
     write("/", layout("/", SITE["name"], SITE["description"], body, schema,
                       full_title=f"{SITE['name']}: Handwriting Guides, Free Practice Sheets & Workbooks"))

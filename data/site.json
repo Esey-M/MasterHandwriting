@@ -14,5 +14,7 @@
   "google_site_verification": "",
   "_comment_newsletter": "Optional: form action URL from MailerLite / Kit / Buttondown. Leave empty to hide the signup box.",
   "newsletter_action": "",
-  "contact_email": ""
+  "contact_email": "",
+  "_comment_pinterest": "Pinterest > Settings > Claimed accounts > Claim website > 'Add HTML tag': paste ONLY the content=\"...\" value here.",
+  "pinterest_verify": "9f5c6db466399c39a9653800754915a2"
 }
