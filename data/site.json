@@ -1,0 +1,23 @@
+{
+  "name": "Master Handwriting",
+  "domain": "masterhandwriting.com",
+  "url": "https://masterhandwriting.com",
+  "tagline": "Better handwriting, one line at a time.",
+  "description": "Practical, step-by-step handwriting help for kids, teens and adults: print, cursive, left-handed writing and penmanship, plus free printable practice sheets.",
+  "brand_author": "Mesmer",
+
+  "_comment_etsy": "TODO: put your Etsy shop URL here, e.g. https://www.etsy.com/shop/YourShopName . Individual listing URLs go in products.json.",
+  "etsy_shop_url": "",
+
+  "_comment_amazon": "Optional: your Amazon Associates tag (e.g. masterhw-20). You earn ~4.5% extra on top of royalties, plus on anything else the visitor buys.",
+  "amazon_tag": "",
+
+  "_comment_analytics": "Optional: GoatCounter code (free, no cookie banner needed) e.g. 'masterhandwriting' and Google Search Console verification token.",
+  "goatcounter_code": "",
+  "google_site_verification": "",
+
+  "_comment_newsletter": "Optional: form action URL from MailerLite / Kit / Buttondown. Leave empty to hide the signup box.",
+  "newsletter_action": "",
+
+  "contact_email": ""
+}
