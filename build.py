@@ -196,7 +196,7 @@ def layout(path, title, description, body, schema=(), og_type="website", full_ti
 <div><p class="logo-sm">Master<b>Handwriting</b></p><p>{e(SITE['tagline'])}</p></div>
 <div><p><strong>Learn</strong></p><a href="/guides/">All guides</a><a href="/free-printables/">Free printables</a><a href="/workbooks/">Workbooks</a></div>
 <div><p><strong>Site</strong></p><a href="/about/">About</a><a href="/privacy/">Privacy &amp; disclosure</a><a href="/sitemap.xml">Sitemap</a></div>
-</div><p class="wrap fine">&copy; {dt.date.today().year} {e(SITE['name'])}. Some links go to our own books on Amazon and printables on Etsy.</p></footer>
+</div><p class="wrap fine">&copy; {dt.date.today().year} {e(SITE['name'])}. As an Amazon Associate we earn from qualifying purchases. Some links go to our own books on Amazon and printables on Etsy.</p></footer>
 </body>
 </html>
 """
@@ -396,7 +396,7 @@ def build_static_pages():
     write("/about/", layout("/about/", "About", "Who makes Master Handwriting and how we approach handwriting practice.", about,
                             [{"@type": "AboutPage", "url": url("/about/"), "about": ORG}]))
     privacy = """<div class="wrap prose narrow"><header class="page-head"><h1>Privacy &amp; disclosure</h1></header>
-<h2>Disclosure</h2><p>We make and sell the workbooks and printables featured on this site. Product links go to Amazon or Etsy, and we earn money when you buy. If links contain an Amazon Associates tag: as an Amazon Associate we earn from qualifying purchases.</p>
+<h2>Disclosure</h2><p>We make and sell the workbooks and printables featured on this site. Product links go to Amazon or Etsy, and we earn money when you buy. As an Amazon Associate we earn from qualifying purchases.</p>
 <h2>Privacy</h2><p>This site has no accounts, no comments and stores no personal data. We may use privacy-friendly, cookie-free analytics to count page views. If you sign up for our email list, your address is held by our email provider and used only to send the emails you asked for; you can unsubscribe at any time.</p>
 <h2>Free printables</h2><p>Free for personal and classroom use. Please do not resell or re-host the files; link to the free printables page instead.</p></div>"""
     write("/privacy/", layout("/privacy/", "Privacy & disclosure", "Privacy policy and affiliate disclosure for Master Handwriting.", privacy))
